@@ -18,5 +18,5 @@ Sprint 0 and 1 engine work can proceed in parallel; no usable interactive deploy
 Definition of done: reviewable PR, passing relevant tests and CI, updated docs, verified deployment claims only, explicit blockers and next ready work. Pilot price hypothesis: $249; no claimed validation.
 
 ## Execution evidence
-- 1A: initial parser implemented; four local unit tests passed. Docker and CI verification pending. Remaining: independent fixtures and broader format coverage.
+- 1A: initial parser implemented; four local unit tests passed. Docker image built and all four tests passed on Python 3.13; CI verification pending. Remaining: independent fixtures and broader format coverage.
 - 0 and 1B–3B: not yet implemented in published code.
