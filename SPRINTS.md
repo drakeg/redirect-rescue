@@ -16,3 +16,9 @@ Status: planned; no implementation or test results verified. Time boxes are targ
 Sprint 0 and 1 engine work can proceed in parallel; no usable interactive deployment before Sprint 0 passes. At each time-box boundary split unfinished work into explicit follow-up tasks, retaining all acceptance gates. Do not mark complete without evidence. Update this file and BACKLOG.md in each PR. Build, deploy locally, test, fix, retest, continue. No paid services, public deployment, outreach, or automatic production redirects.
 
 Definition of done: reviewable PR, passing relevant tests and CI, updated docs, verified deployment claims only, explicit blockers and next ready work. Pilot price hypothesis: $249; no claimed validation.
+
+## Execution evidence
+- 1A: initial parser implemented; four local unit tests passed. Docker image built and all four tests passed on Python 3.13; CI verification pending. Remaining: independent fixtures and broader format coverage.
+- 0 and 1B–3B: not yet implemented in published code.
+
+- 1B: bounded inventory import and ranked candidate explanations implemented; eight combined tests passed in Docker. Title scoring, approved mapping history and query-specific matching remain outstanding.

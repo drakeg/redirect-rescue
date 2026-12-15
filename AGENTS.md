@@ -1,0 +1,2 @@
+# Agent guidance
+Follow https://github.com/drakeg/madmallard-repository-standards and SPRINTS.md. Keep changes reviewable, test before claiming success, update sprint and backlog evidence in each PR. Maintain accurate README badges based on actual manifests and CI. No paid services, public deployment or real customer data in Git. No interactive deployment before secure owner setup and workspace authorization.

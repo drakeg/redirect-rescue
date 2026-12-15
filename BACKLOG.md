@@ -7,3 +7,5 @@ Authoritative sprint acceptance criteria: SPRINTS.md. All items ready subject to
 - P1: Sprint 3A server integration tests and comparison.
 - P1: Sprint 3B clean installation, deployment documentation and pilot.
 - Deferred: live ingestion, Search Console, Shopify, WordPress, Cloudflare, Vercel export, AI matching, automated deployment, subscriptions; revisit after pilot demand.
+
+Progress: initial 1A and 1B implemented; next 1C approved export validation and Sprint 0.
