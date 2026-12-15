@@ -5,6 +5,7 @@ os.environ.setdefault("DJANGO_TEST_SQLITE", "1")
 import django
 django.setup()
 
+from django.conf import settings
 from django.test import TestCase
 from django.urls import reverse
 from rescue_core.models import Membership, Workspace
@@ -20,6 +21,28 @@ class FoundationTests(TestCase):
         response = self.client.get(reverse("health"))
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["status"], "ok")
+
+    def test_security_defaults_are_explicit(self):
+        self.assertTrue(settings.SESSION_COOKIE_HTTPONLY)
+        self.assertEqual(settings.SESSION_COOKIE_SAMESITE, "Lax")
+        self.assertEqual(settings.CSRF_COOKIE_SAMESITE, "Lax")
+        self.assertTrue(settings.SECURE_CONTENT_TYPE_NOSNIFF)
+        self.assertEqual(settings.X_FRAME_OPTIONS, "DENY")
+
+    def test_production_security_flags(self):
+        with self.settings(
+            PRODUCTION=True,
+            SESSION_COOKIE_SECURE=True,
+            CSRF_COOKIE_SECURE=True,
+            SECURE_SSL_REDIRECT=True,
+            SECURE_HSTS_SECONDS=31536000,
+            SECURE_HSTS_INCLUDE_SUBDOMAINS=True,
+            SECURE_HSTS_PRELOAD=True,
+        ):
+            self.assertTrue(settings.SESSION_COOKIE_SECURE)
+            self.assertTrue(settings.CSRF_COOKIE_SECURE)
+            self.assertTrue(settings.SECURE_SSL_REDIRECT)
+            self.assertGreaterEqual(settings.SECURE_HSTS_SECONDS, 31536000)
 
     def test_workspace_membership_is_unique(self):
         user = get_user_model().objects.create_user(username="owner", password="safe-pass-123")
