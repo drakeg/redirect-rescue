@@ -20,3 +20,5 @@ Definition of done: reviewable PR, passing relevant tests and CI, updated docs, 
 ## Execution evidence
 - 1A: initial parser implemented; four local unit tests passed. Docker image built and all four tests passed on Python 3.13; CI verification pending. Remaining: independent fixtures and broader format coverage.
 - 0 and 1B–3B: not yet implemented in published code.
+
+- 1B: bounded inventory import and ranked candidate explanations implemented; eight combined tests passed in Docker. Title scoring, approved mapping history and query-specific matching remain outstanding.
