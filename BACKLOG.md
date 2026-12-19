@@ -9,3 +9,5 @@ Authoritative sprint acceptance criteria: SPRINTS.md. All items ready subject to
 - Deferred: live ingestion, Search Console, Shopify, WordPress, Cloudflare, Vercel export, AI matching, automated deployment, subscriptions; revisit after pilot demand.
 
 Progress: initial 1A and 1B implemented; next 1C approved export validation and Sprint 0.
+
+Progress: initial 1C exports implemented. Next: secure Django foundation and isolated server tests; retain title/history scoring and encoded/query-specific mapping gaps.
