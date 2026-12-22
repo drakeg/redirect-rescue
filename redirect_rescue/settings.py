@@ -6,6 +6,8 @@ SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "insecure-development-key")
 DEBUG = os.environ.get("DJANGO_DEBUG", "0") == "1"
 PRODUCTION = os.environ.get("DJANGO_ENV", "development").lower() == "production"
 ALLOWED_HOSTS = [h for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",") if h]
+if os.environ.get("DJANGO_TEST_SQLITE") == "1" and "testserver" not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append("testserver")
 ROOT_URLCONF = "redirect_rescue.urls"
 WSGI_APPLICATION = "redirect_rescue.wsgi.application"
 INSTALLED_APPS = [
