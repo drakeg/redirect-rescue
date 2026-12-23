@@ -1,2 +1,5 @@
-RapidFuzz==3.14.3
-defusedxml==0.7.1
+Django>=5.1,<6
+psycopg[binary]>=3.2,<4
+defusedxml>=0.7.1,<1
+rapidfuzz>=3.0,<4
+
